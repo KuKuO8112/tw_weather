@@ -1,25 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import { HashRouter, Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout/Layout";
+import Weathers from "./components/Layout/Weathers/Weathers";
+import CountyWeather from "./components/Layout/CountyWeather/CountyWeather";
+import { counties } from "./Functions/weatherData";
 
-function App() {
+const App = () => {
+  const auth = "CWB-1BB4F58F-A995-4B2D-8131-BEBD593FDF4F";
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <HashRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route path="Weathers" element={<Weathers authorization={auth} />} />
+          <Route
+            path="CountyWeather/*"
+            element={<CountyWeather counties={counties} authorization={auth} />}
+          />
+        </Route>
+      </Routes>
+    </HashRouter>
   );
-}
+};
 
 export default App;
